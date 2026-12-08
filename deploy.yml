@@ -1,0 +1,44 @@
+---
+- name: Deploy URL shortener
+  hosts: servers
+  become: true
+
+  tasks:
+    - name: Install Docker and GIT
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - git
+        state: present
+        update_cache: true
+
+    - name: Start Docker Service
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Clone repository
+      ansible.builtin.git:
+        repo: "https://github.com/Eli-Justice112/F26-devops-final.git"
+        dest: /opt/url-shortener
+        update: true
+
+    - name: Build Docker image
+      community.docker.docker_image:
+        name: url-shortener
+        source: build
+        build:
+          path: /opt/url-shortener
+        force_source: true
+
+    - name: Start application container
+      community.docker.docker_container:
+        name: url-shortener
+        image: url-shortener
+        state: started
+        restart_policy: always
+        env:
+          BASE_URL: "https://34.61.46.184:3000"
+        published_ports:
+          - "3000:3000"
