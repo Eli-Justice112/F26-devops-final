@@ -16,7 +16,7 @@ Testing
         -curl -i http://localhost:3000/
 
     -test 2 and 3 (run twice)
-        -curl -i http://localhost:3000/api/shorten -H 'Content-Type: application/json -d '{"url":"http://example.com"}'
+        -curl -i -X POST http://localhost:3000/api/shorten -H 'Content-Type: application/json -d '{"url":"http://example.edu"}'
 
     -test 4
         -curl -i http://localhost:3000/a553d6
@@ -24,4 +24,4 @@ Testing
     -test 5
         -curl -i -X POST http://localhost:3000/api/shorten -H 'Content-Type: application/json' -d '{"url":"not-a-url"}'
 
-I used ai to help me solve some ansible issues and ssh key problems. Also helped solve my testing input (-X POST) problem by removing it and simplifying the request.
+I used ai to help me solve some ansible issues and ssh key problems.
